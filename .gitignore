@@ -1,0 +1,35 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime state & databases (never commit)
+*.db
+*.db-wal
+*.db-shm
+*.wsv
+*.wsv.tmp
+quarantine/
+vault/
+
+# Build & packaging
+build/
+dist/
+*.egg-info/
+
+# Local spike & demo outputs
+scripts/spikes/.tmp/
+showcase_sandbox/
+
+# Local IDE, agent scratch & raw render assets
+.agents/
+*.code-workspace
+win-shield UI test.png
+deliver/
+folder-browse-feature.md
+implementation_plan.md

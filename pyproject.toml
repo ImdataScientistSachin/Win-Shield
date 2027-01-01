@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "win-shield"
+version = "0.1.0"
+description = "Local-first Windows disk-hygiene, Argon2id+DPAPI Shield Vault, and hardware-adaptive FTS5 search platform."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "watchdog>=6.0.0,<8.0.0",
+    "cryptography>=43.0.0,<46.0.0",
+    "argon2-cffi>=23.1.0,<26.0.0",
+    "blake3>=1.0.0,<2.0.0",
+    "psutil>=6.0.0,<8.0.0",
+    "send2trash>=1.8.3,<2.0.0",
+    "click>=8.1.0,<9.0.0",
+]
+
+[project.optional-dependencies]
+media = [
+    "Pillow>=10.4.0,<12.0.0",
+]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-cov>=5.0.0,<7.0.0",
+    "ruff>=0.8.0,<1.0.0",
+    "mypy>=1.13.0,<2.0.0",
+    "types-psutil>=6.0.0",
+]
+
+[project.scripts]
+winshield = "winshield.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/winshield"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "T20"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["T201"]
+"scripts/spikes/*.py" = ["T201"]
+"src/winshield/cli/*.py" = ["T201"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "windows: Windows-only platform tests",
+    "slow: Performance and stress regression tests",
+]

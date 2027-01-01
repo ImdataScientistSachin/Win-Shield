@@ -1,0 +1,20 @@
+# Win-Shield — Third-Party Software & License Notices
+
+Win-Shield links against the following open-source Python runtime packages (all permissive MIT, BSD, Apache-2.0, CC0, or PSF licenses; zero copyleft/non-commercial dependencies):
+
+| Package | Version Pin | License | Purpose |
+| :--- | :--- | :--- | :--- |
+| Python (CPython) | `>=3.12,<3.13` | PSF-2.0 | Runtime, `sqlite3` FTS5, `ctypes` Win32 FFI |
+| `fastapi` | `>=0.115.0,<1.0.0` | MIT | Local HTTP/SSE API daemon |
+| `uvicorn[standard]` | `>=0.32.0,<1.0.0` | BSD-3-Clause | ASGI local server |
+| `pydantic` | `>=2.9.0,<3.0.0` | MIT | Boundary validation (`extra="forbid"`) |
+| `pydantic-settings` | `>=2.6.0,<3.0.0` | MIT | Immutable startup settings parsing |
+| `httpx` | `>=0.27.0,<1.0.0` | BSD-3-Clause | Async loopback client for VeriFace-Shield |
+| `watchdog` | `>=6.0.0,<8.0.0` | Apache-2.0 | Windows `ReadDirectoryChangesW` watcher |
+| `cryptography` | `>=43.0.0,<46.0.0` | Apache-2.0 / BSD-3 | `AES-256-GCM`, `HKDF`, `HMAC-SHA256` |
+| `argon2-cffi` | `>=23.1.0,<26.0.0` | MIT | Argon2id (64 MB) Vault KEK & PIN derivation |
+| `blake3` | `>=1.0.0,<2.0.0` | CC0-1.0 / Apache-2.0 | Fast cryptographic file hashing |
+| `psutil` | `>=6.0.0,<8.0.0` | BSD-3-Clause | Hardware CPU/RAM/battery telemetry & RSS HUD |
+| `send2trash` | `>=1.8.3,<2.0.0` | BSD-3-Clause | Optional opt-in Recycle Bin integration |
+| `click` | `>=8.0.0` | BSD-3-Clause | Local CLI entrypoint (`winshield`) |
+| `Pillow` *(optional `media` extra)* | `>=10.4.0,<12.0.0` | MIT-CMU | Optional Tier 1/2 perceptual image hashing |
